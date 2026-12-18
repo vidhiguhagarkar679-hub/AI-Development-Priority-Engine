@@ -1,0 +1,286 @@
+
+.pdf-export-button {
+  background: #5145cd;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pdf-export-button:hover {
+  background: #4035ad;
+}
+
+#prioritypilot-report {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 13mm;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #prioritypilot-report,
+  #prioritypilot-report * {
+    visibility: visible !important;
+  }
+
+  #prioritypilot-report {
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    color: #202a3b;
+    background: white;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 18px;
+  }
+
+  .report-brand {
+    color: #5145cd;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .report-header h1 {
+    font-size: 25px;
+    margin: 9px 0 5px;
+  }
+
+  .report-header p {
+    color: #687386;
+    margin: 0;
+    font-size: 11px;
+  }
+
+  .report-date {
+    text-align: right;
+    display: grid;
+    gap: 6px;
+  }
+
+  .report-date span,
+  .report-eyebrow {
+    color: #77718e;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+
+  .report-divider {
+    height: 3px;
+    background: #5145cd;
+    margin-bottom: 22px;
+  }
+
+  .report-intro {
+    margin-bottom: 20px;
+  }
+
+  .report-intro h2,
+  .report-section h2 {
+    font-size: 16px;
+    margin: 7px 0;
+  }
+
+  .report-intro p {
+    color: #687386;
+    line-height: 1.5;
+  }
+
+  .report-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 18px 0 25px;
+  }
+
+  .report-stat {
+    border: 1px solid #e2e5ed;
+    border-radius: 9px;
+    padding: 13px;
+    break-inside: avoid;
+  }
+
+  .report-stat span,
+  .report-stat small {
+    display: block;
+    color: #687386;
+  }
+
+  .report-stat strong {
+    display: block;
+    font-size: 23px;
+    margin: 8px 0;
+  }
+
+  .report-stat small {
+    font-size: 8px;
+  }
+
+  .report-section {
+    margin: 22px 0;
+    break-inside: avoid;
+  }
+
+  .priority-row {
+    margin: 13px 0;
+  }
+
+  .priority-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+
+  .priority-track {
+    height: 7px;
+    background: #edf0f5;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .priority-fill {
+    height: 100%;
+    border-radius: 10px;
+  }
+
+  .priority-fill.high {
+    background: #e45454;
+  }
+
+  .priority-fill.medium {
+    background: #e8a23c;
+  }
+
+  .priority-fill.low {
+    background: #25a879;
+  }
+
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .status-grid div {
+    background: #f6f7fb;
+    border: 1px solid #e5e8ef;
+    border-radius: 8px;
+    padding: 13px;
+  }
+
+  .status-grid strong,
+  .status-grid span {
+    display: block;
+  }
+
+  .status-grid strong {
+    font-size: 21px;
+    margin-bottom: 5px;
+  }
+
+  .status-grid span {
+    color: #687386;
+  }
+
+  .backlog-section {
+    break-inside: auto;
+  }
+
+  .report-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 8px;
+  }
+
+  .report-table thead {
+    display: table-header-group;
+  }
+
+  .report-table tr {
+    break-inside: avoid;
+  }
+
+  .report-table th {
+    background: #f0effb;
+    color: #38315e;
+    text-align: left;
+    padding: 9px 6px;
+  }
+
+  .report-table td {
+    border-bottom: 1px solid #e6e8ee;
+    padding: 9px 6px;
+    vertical-align: top;
+  }
+
+  .report-table td strong,
+  .report-table td small {
+    display: block;
+  }
+
+  .report-table td small {
+    color: #737d8d;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  .priority-badge {
+    font-weight: 700;
+  }
+
+  .priority-badge.high {
+    color: #d44444;
+  }
+
+  .priority-badge.medium {
+    color: #b7791f;
+  }
+
+  .priority-badge.low {
+    color: #16845f;
+  }
+
+  .empty-report {
+    text-align: center;
+    padding: 20px !important;
+  }
+
+  .report-footer {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #e1e4eb;
+    padding-top: 10px;
+    margin-top: 25px;
+    color: #687386;
+    font-size: 8px;
+  }
+
+  .report-footer strong {
+    color: #5145cd;
+  }
+}
